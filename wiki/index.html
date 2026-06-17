@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>期货期权学习站</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <button class="brand" data-view="home">期货<span class="dot">·</span>期权学习站</button>
+    <ul class="nav-links">
+      <li><button data-view="home" class="active">首页</button></li>
+      <li><button data-view="basics">基础知识</button></li>
+      <li><button data-view="products">市场品种</button></li>
+      <li><button data-view="calculators">互动计算器</button></li>
+      <li><button data-view="risk">风险测算</button></li>
+    </ul>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- 首页 -->
+<!-- ============================================================ -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <h1>从零开始读懂期货与期权</h1>
+    <p>系统梳理期货、期权的基础概念与交易规则，覆盖中国主要交易所的代表性品种，提供期权定价、期货定价、保证金模拟、盈亏图等互动测算工具，并新增风险测算模块，帮助你理解爆仓、穿仓背后的真实机制。</p>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="feature-card" data-goto="basics">
+      <span class="icon">📘</span>
+      <h3>基础知识</h3>
+      <p>期货与期权的定义、合约要素、保证金与涨跌停制度、强平穿仓机制、期权策略与希腊字母，系统讲清楚。</p>
+    </div>
+    <div class="feature-card" data-goto="products">
+      <span class="icon">🌾</span>
+      <h3>市场品种</h3>
+      <p>按交易所分类的代表性期货、期权品种一览：上期所、大商所、郑商所、中金所、广期所、上期能源。</p>
+    </div>
+    <div class="feature-card" data-goto="calculators">
+      <span class="icon">🧮</span>
+      <h3>互动计算器</h3>
+      <p>期权定价（Black-Scholes + 希腊字母）、期货定价（持有成本模型）、保证金与盈亏模拟、期权盈亏图。</p>
+    </div>
+    <div class="feature-card" data-goto="risk">
+      <span class="icon">⚠️</span>
+      <h3>风险测算</h3>
+      <p>风险度、预警价、强平价、穿仓价一键测算，模拟不同情境下账户是否会爆仓、穿仓。</p>
+    </div>
+  </div>
+
+  <section class="block" style="margin-top:56px;">
+    <h2>学习路径建议</h2>
+    <div class="grid grid-4">
+      <div class="card">
+        <h4 style="margin-top:0;color:var(--accent)">第一步</h4>
+        <p style="color:var(--text-dim);font-size:14px;margin:0;">阅读「基础知识」，理解期货、期权的本质区别、保证金与强平穿仓机制。</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;color:var(--accent)">第二步</h4>
+        <p style="color:var(--text-dim);font-size:14px;margin:0;">浏览「市场品种」，了解你关注的品种的合约规格与保证金比例。</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;color:var(--accent)">第三步</h4>
+        <p style="color:var(--text-dim);font-size:14px;margin:0;">用「互动计算器」练手，输入不同参数观察价格、盈亏如何变化。</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;color:var(--accent)">第四步</h4>
+        <p style="color:var(--text-dim);font-size:14px;margin:0;">用「风险测算」模拟极端行情，直观感受杠杆下账户离爆仓、穿仓有多远。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    本网站内容仅用于教育学习，不构成任何投资建议。期货、期权交易具有高杠杆、高风险特征，实际交易请以交易所及期货公司最新规则、行情为准。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 基础知识 -->
+<!-- ============================================================ -->
+<section class="view" id="view-basics">
+  <h1 class="page-title">基础知识</h1>
+  <p class="page-subtitle">期货与期权的核心概念、交易制度、定价原理与策略入门，从认知到风险意识层层递进。</p>
+
+  <div class="basics-layout">
+    <nav class="basics-nav" id="basics-nav">
+      <button data-target="b-overview">一、期货市场概览</button>
+      <button data-target="b-futures-basic">二、什么是期货</button>
+      <button data-target="b-options-basic">三、什么是期权</button>
+      <button data-target="b-contract">四、合约要素</button>
+      <button data-target="b-margin">五、保证金制度详解</button>
+      <button data-target="b-settlement">六、每日无负债结算</button>
+      <button data-target="b-liquidation">七、强行平仓与穿仓</button>
+      <button data-target="b-limit">八、涨跌停板与熔断</button>
+      <button data-target="b-pricing">九、期权定价进阶</button>
+      <button data-target="b-strategy">十、期权策略入门</button>
+      <button data-target="b-terms">十一、常用术语表</button>
+      <button data-target="b-compliance">十二、风险与合规要点</button>
+    </nav>
+
+    <div class="basics-content">
+
+      <section class="block" id="b-overview">
+        <h2>一、期货市场概览</h2>
+        <p>期货市场最初源于农产品远期交易，目的是帮助生产者和消费者提前锁定价格、管理风险。今天的期货期权市场已扩展到金属、能源、化工、农产品、股指、利率、外汇等几乎所有大类资产。</p>
+        <h3>市场的三大功能</h3>
+        <div class="term-grid">
+          <div class="term"><dt>价格发现</dt><dd>集中竞价形成的期货价格反映了市场对未来供需的预期，是产业链定价、库存决策的重要参考。</dd></div>
+          <div class="term"><dt>风险管理（套期保值）</dt><dd>生产、加工、贸易企业通过期货期权锁定未来的购销价格，规避现货价格波动风险。</dd></div>
+          <div class="term"><dt>资产配置与投机</dt><dd>投资者利用期货期权的杠杆和双向交易特性，进行趋势交易、套利或资产配置。</dd></div>
+        </div>
+        <h3>市场参与者</h3>
+        <div class="term-grid">
+          <div class="term"><dt>套期保值者（Hedger）</dt><dd>如农场主、矿企、加工厂，持有现货或未来有现货收付需求，用期货期权对冲价格波动风险，追求确定性而非额外收益。</dd></div>
+          <div class="term"><dt>投机者（Speculator）</dt><dd>主动承担价格波动风险，通过判断方向、波动率博取价差收益，是市场流动性的重要提供者。</dd></div>
+          <div class="term"><dt>套利者（Arbitrageur）</dt><dd>利用同一资产在不同合约、不同市场之间的价差进行低风险或无风险操作，如跨期套利、跨品种套利、期现套利。</dd></div>
+          <div class="term"><dt>做市商</dt><dd>持续报出买卖双向价格，为市场提供流动性，常见于期权市场。</dd></div>
+        </div>
+      </section>
+
+      <section class="block" id="b-futures-basic">
+        <h2>二、什么是期货</h2>
+        <p>期货合约是交易双方约定在<strong>未来某一确定时间</strong>，按照<strong>事先约定的价格</strong>买入或卖出一定数量标的物（商品或金融资产）的标准化合约。期货合约在交易所集中交易，合约条款（交易单位、报价单位、最小变动价位、交割月份等）都是标准化的，唯一变动的是价格。</p>
+        <h3>核心特征</h3>
+        <div class="term-grid">
+          <div class="term"><dt>标准化</dt><dd>合约的标的、数量、质量、交割时间地点均由交易所统一规定，交易者只对价格进行买卖。</dd></div>
+          <div class="term"><dt>双向交易</dt><dd>既可以先买后卖（做多），也可以先卖后买（做空），不像股票现货交易那样只能先买入。</dd></div>
+          <div class="term"><dt>杠杆交易</dt><dd>只需缴纳合约价值一定比例的保证金即可参与交易，盈亏按合约全额计算，杠杆放大了收益也放大了风险。</dd></div>
+          <div class="term"><dt>每日无负债结算</dt><dd>交易所每个交易日收盘后按结算价对持仓盈亏进行结算（逐日盯市），亏损方需及时补足保证金。</dd></div>
+          <div class="term"><dt>T+0 交易</dt><dd>当天开仓的合约当天即可平仓，没有股票现货市场的"T+1"限制。</dd></div>
+          <div class="term"><dt>到期交割或平仓</dt><dd>合约到期前可通过对冲平仓了结头寸，不平仓的合约到期后按规则进行实物交割或现金交割。</dd></div>
+        </div>
+      </section>
+
+      <section class="block" id="b-options-basic">
+        <h2>三、什么是期权</h2>
+        <p>期权是一种<strong>权利</strong>合约：期权买方在支付一笔权利金（Premium）后，获得在约定时间内按约定价格（执行价/行权价）买入或卖出标的资产的<strong>权利</strong>，但没有义务；期权卖方收取权利金后，则承担在买方行使权利时必须履约的<strong>义务</strong>。</p>
+        <h3>看涨期权 / 看跌期权</h3>
+        <div class="term-grid">
+          <div class="term"><dt>看涨期权（Call）</dt><dd>买方有权在到期日（或之前）按执行价<strong>买入</strong>标的，预期标的价格上涨时买入看涨期权。</dd></div>
+          <div class="term"><dt>看跌期权（Put）</dt><dd>买方有权在到期日（或之前）按执行价<strong>卖出</strong>标的，预期标的价格下跌时买入看跌期权。</dd></div>
+        </div>
+        <h3>期权与期货的本质区别</h3>
+        <table>
+          <thead><tr><th>维度</th><th>期货</th><th>期权</th></tr></thead>
+          <tbody>
+            <tr><td>买卖双方权利义务</td><td>双方权利义务对等，到期必须履约</td><td>买方只有权利无义务，卖方只有义务无权利</td></tr>
+            <tr><td>初始成本</td><td>缴纳保证金，盈亏双向</td><td>买方支付权利金，最大损失为权利金；卖方收取权利金，需缴保证金</td></tr>
+            <tr><td>风险特征</td><td>线性盈亏，杠杆双向放大</td><td>买方风险有限收益理论无限（看涨）；卖方收益有限风险可能很大</td></tr>
+            <tr><td>价格影响因素</td><td>主要由标的价格驱动</td><td>标的价格、剩余时间、波动率、利率等共同决定</td></tr>
+          </tbody>
+        </table>
+        <div class="callout info"><strong>关键认知</strong>期权买方"风险有限"指的是最大亏损不超过已支付的权利金；期权卖方则要承担潜在的较大亏损，这也是后面「风险测算」模块要重点拆解的内容。</div>
+      </section>
+
+      <section class="block" id="b-contract">
+        <h2>四、合约要素</h2>
+        <div class="term-grid">
+          <div class="term"><dt>标的物</dt><dd>合约对应的商品或金融资产，如螺纹钢、豆粕、沪深300指数等。</dd></div>
+          <div class="term"><dt>交易单位（合约乘数）</dt><dd>每手合约对应的标的数量，如螺纹钢期货每手10吨，沪深300股指期货每点300元。</dd></div>
+          <div class="term"><dt>报价单位</dt><dd>合约价格的计价方式，如元/吨、元/桶。</dd></div>
+          <div class="term"><dt>最小变动价位</dt><dd>报价能够变动的最小单位，即"一个跳"，决定了每手最小波动的盈亏金额。</dd></div>
+          <div class="term"><dt>涨跌停板幅度</dt><dd>单个交易日合约价格相对上一交易日结算价允许波动的最大百分比，超出则停板。</dd></div>
+          <div class="term"><dt>交割月份 / 到期日</dt><dd>合约最终交割或行使权利的月份和具体日期，期权还有"行权日"概念。</dd></div>
+          <div class="term"><dt>执行价格（行权价/Strike）</dt><dd>仅适用于期权，买方行使权利时买入或卖出标的的约定价格。</dd></div>
+          <div class="term"><dt>最后交易日</dt><dd>合约可以进行交易的最后一个交易日，之后进入交割流程。</dd></div>
+        </div>
+      </section>
+
+      <section class="block" id="b-margin">
+        <h2>五、保证金制度详解</h2>
+        <p>保证金是期货杠杆交易的核心机制。交易者按合约价值的一定比例（通常 5%～20%）缴纳保证金作为履约担保，盈亏却按合约全额计算，这就是杠杆放大效应的来源。</p>
+        <h3>保证金的几种类型</h3>
+        <div class="term-grid">
+          <div class="term"><dt>交易保证金（开仓保证金）</dt><dd>开仓时按交易所/期货公司规定比例缴纳的资金，期货公司通常会在交易所基础上加收一定比例作为缓冲。</dd></div>
+          <div class="term"><dt>维持保证金</dt><dd>持仓期间账户权益不得低于的最低水平，通常等于或略低于交易保证金。低于此线即触发追保。</dd></div>
+          <div class="term"><dt>追加保证金（追保）</dt><dd>账户权益跌破维持保证金水平时，期货公司会要求在规定时间内补足资金，否则将被强行平仓。</dd></div>
+          <div class="term"><dt>结算保证金</dt><dd>期货公司向交易所缴纳的保证金，与投资者直接缴纳给期货公司的保证金是两个层级。</dd></div>
+          <div class="term"><dt>期权买方保证金</dt><dd>期权买方只需支付权利金，不需要缴纳保证金，因为最大损失已锁定为权利金本身。</dd></div>
+          <div class="term"><dt>期权卖方（义务仓）保证金</dt><dd>期权卖方因承担履约义务，需要缴纳保证金，其计算通常综合考虑权利金、标的价格、虚实值程度，详见「风险测算」模块。</dd></div>
+        </div>
+        <h3>保证金阶梯调整</h3>
+        <p>交易所通常会在临近交割月、市场波动加剧或持仓量快速增长时，分阶段上调保证金比例，目的是抑制过度投机、控制市场风险。临近交割月的保证金比例往往显著高于普通交易月份，交易者需要提前关注交易所公告，避免因保证金骤增导致资金不足被动减仓。</p>
+        <div class="callout warn"><strong>常见误区</strong>很多新手只关注"开仓需要多少保证金"，却忽视了行情不利变动后保证金会被迅速消耗、以及临近交割保证金比例可能上调的情况，这是导致被动追保甚至强平的常见原因。</div>
+      </section>
+
+      <section class="block" id="b-settlement">
+        <h2>六、每日无负债结算（逐日盯市）</h2>
+        <p>期货市场实行"逐日盯市"制度，每个交易日收盘后，交易所会公布当日<strong>结算价</strong>（通常为收盘前一段时间的加权平均价），并据此对所有持仓进行盈亏结算：</p>
+        <ol style="color:var(--text-dim);font-size:14px;">
+          <li>收盘后，交易所计算当日结算价；</li>
+          <li>按结算价计算每个持仓账户当日的盯市盈亏（= (结算价−上一结算价) × 合约乘数 × 持仓手数 × 方向）；</li>
+          <li>盈利方资金当日记入账户，亏损方资金当日从账户扣除；</li>
+          <li>若账户权益低于维持保证金水平，期货公司发出追加保证金通知；</li>
+          <li>若投资者未能在规定时间内补足保证金，期货公司有权强行平仓部分或全部持仓。</li>
+        </ol>
+        <p>这一制度的意义在于：风险被逐日释放和控制，避免亏损像股票质押那样长期累积、最终引发系统性风险。但代价是，剧烈波动行情下投资者可能被迫在短期内追加大量资金。</p>
+      </section>
+
+      <section class="block" id="b-liquidation">
+        <h2>七、强行平仓与穿仓机制</h2>
+        <h3>强行平仓（强平）</h3>
+        <p>当投资者账户权益不足以满足维持保证金要求，且未能在规定时间内追加资金时，期货公司有权按规定将其持仓强行平仓（即"爆仓"的通俗说法），以防止亏损进一步扩大、保护期货公司及交易对手的资金安全。强平价格由市场实际成交价格决定，可能进一步加深亏损（尤其在流动性不足或极端行情下）。</p>
+        <h3>穿仓</h3>
+        <p>在行情出现跳空、连续单边停板等极端情况下，即便触发了强平，也可能因无法及时成交，导致账户权益变为<strong>负数</strong>，也就是说投资者不仅亏掉全部保证金，还倒欠期货公司钱，这种情况称为"穿仓"。穿仓部分按规定通常需要投资者继续承担偿还责任。</p>
+        <div class="callout danger">
+          <strong>历史案例（公开教育案例，不代表对任何机构的评价）</strong>
+          2020年4月，受新冠疫情冲击全球原油需求、叠加美国WTI原油期货5月合约到期前流动性枯竭等因素，国际油价出现历史性暴跌，WTI原油期货一度跌至负值。国内某银行挂钩境外原油期货的"原油宝"产品，因结算价格机制和保证金安排，导致部分客户出现了亏损超过本金、倒欠银行资金的"穿仓"情形，引发了广泛的风险教育讨论。这一案例反映出：即使是看似"低杠杆"的产品，在极端行情、流动性枯竭和结算规则的共同作用下，也可能产生远超预期的损失。
+        </div>
+        <p>可以在「风险测算」模块中亲自模拟：在不同保证金比例、不同价格冲击幅度下，账户什么时候触发预警、什么时候触发强平、什么时候会穿仓。</p>
+      </section>
+
+      <section class="block" id="b-limit">
+        <h2>八、涨跌停板与熔断机制</h2>
+        <p>为控制单日价格波动风险，交易所对绝大多数期货合约设置涨跌停板（如 ±4%、±6%、±10%），价格触及停板后仍可在停板价位继续报价成交，但不能突破停板价。部分品种在出现单边行情、连续涨跌停时，交易所会临时提高保证金比例或调整涨跌停幅度，以释放风险、避免连续停板导致无法平仓。</p>
+        <p>股指期货、国债期货等金融期货也设有涨跌停板，幅度通常与对应现货市场（如股票、债券）的波动特征匹配。期权合约虽然没有传统意义上的"涨跌停板"，但同样存在报价范围限制（通常基于标的涨跌停幅度和期权定价模型换算）。</p>
+        <div class="callout warn"><strong>停板下的流动性风险</strong>连续涨跌停意味着按停板价也可能无法成交（一边倒，没有对手方），此时即便想止损平仓也未必能够成交，是导致穿仓的重要原因之一。</div>
+      </section>
+
+      <section class="block" id="b-pricing">
+        <h2>九、期权定价进阶</h2>
+        <h3>期权价格的构成</h3>
+        <p>期权价格（权利金）= 内在价值 + 时间价值。内在价值是立即行使期权能获得的收益（看涨：Max(标的价−执行价, 0)；看跌：Max(执行价−标的价, 0)）；时间价值反映市场对剩余时间内标的价格继续向有利方向变动的期望，随到期日临近而衰减（即 Theta 损耗）。</p>
+        <h3>实值、平值、虚值</h3>
+        <div class="term-grid">
+          <div class="term"><dt>实值（ITM, In The Money）</dt><dd>立即行权可获利的状态：看涨期权标的价&gt;执行价；看跌期权标的价&lt;执行价。</dd></div>
+          <div class="term"><dt>平值（ATM, At The Money）</dt><dd>执行价 ≈ 标的价，是 Gamma、Vega 最大、对波动最敏感的状态。</dd></div>
+          <div class="term"><dt>虚值（OTM, Out of The Money）</dt><dd>立即行权无利可图，期权价格只剩时间价值，到期可能归零。</dd></div>
+        </div>
+        <h3>Black-Scholes 模型：假设与局限</h3>
+        <p>Black-Scholes（BS）模型是期权定价的经典理论框架，假设标的价格服从对数正态分布、波动率恒定、无交易成本、可连续对冲、欧式期权（只能到期行权）等。这些假设在现实中并不完全成立：</p>
+        <ul style="color:var(--text-dim);font-size:14px;">
+          <li>真实波动率并非常数，不同执行价、不同到期日对应的隐含波动率往往呈现"波动率微笑/倾斜"（Volatility Smile/Skew）；</li>
+          <li>美式期权（如多数商品期权）可以提前行权，BS模型并不直接适用，通常需要二叉树、有限差分等数值方法；</li>
+          <li>极端行情下的"肥尾"现象（黑天鹅事件）比正态分布假设更频繁，模型会低估极端损失的概率。</li>
+        </ul>
+        <h3>隐含波动率（IV）</h3>
+        <p>把市场实际成交的期权价格反代入BS公式求解出的波动率，称为隐含波动率，反映市场对未来波动的预期，而非历史已实现的波动率。隐含波动率上升，期权权利金（无论看涨看跌）通常会上升；隐含波动率是期权交易者最重要的观察指标之一。</p>
+        <h3>希腊字母（Greeks）深入理解</h3>
+        <div class="term-grid">
+          <div class="term"><dt>Delta（Δ）</dt><dd>期权价格对标的价格变动的敏感度。看涨期权 Delta 介于 0~1，看跌期权介于 -1~0，可理解为期权"等效持仓"的标的数量，常用于对冲比例计算。</dd></div>
+          <div class="term"><dt>Gamma（Γ）</dt><dd>Delta 对标的价格变动的敏感度，衡量 Delta 变化的快慢，平值期权 Gamma 最大，临近到期的平值期权 Gamma 会急剧上升。</dd></div>
+          <div class="term"><dt>Vega（ν）</dt><dd>期权价格对标的波动率变动的敏感度。波动率上升，期权（无论看涨看跌）价值通常上升，临近到期 Vega 趋近于零。</dd></div>
+          <div class="term"><dt>Theta（Θ）</dt><dd>期权价格随时间流逝（每减少一天）而衰减的速度，通常为负值，是期权卖方收益、买方成本的来源之一。</dd></div>
+          <div class="term"><dt>Rho（ρ）</dt><dd>期权价格对无风险利率变动的敏感度，相对其他希腊字母影响较小，长期期权中影响更明显。</dd></div>
+        </div>
+      </section>
+
+      <section class="block" id="b-strategy">
+        <h2>十、期权策略入门</h2>
+        <p>期权可以通过不同的买卖组合构建出风险收益特征迥异的策略，以下是几种最基础的入门策略：</p>
+        <table>
+          <thead><tr><th>策略</th><th>构成</th><th>适用场景</th><th>风险收益特征</th></tr></thead>
+          <tbody>
+            <tr><td>备兑开仓（Covered Call）</td><td>持有标的 + 卖出看涨期权</td><td>持有现货/期货多头，预期短期上涨有限</td><td>增加权利金收入，但放弃了标的大幅上涨的超额收益</td></tr>
+            <tr><td>保护性看跌（Protective Put）</td><td>持有标的 + 买入看跌期权</td><td>长期持有标的，担心短期下跌</td><td>为持仓买"保险"，成本是权利金，下跌风险被锁定</td></tr>
+            <tr><td>牛市价差（Bull Call Spread）</td><td>买入低执行价Call + 卖出高执行价Call</td><td>温和看涨，希望降低权利金成本</td><td>盈利和亏损都被限定在一个区间内</td></tr>
+            <tr><td>熊市价差（Bear Put Spread）</td><td>买入高执行价Put + 卖出低执行价Put</td><td>温和看跌，降低权利金成本</td><td>盈利和亏损都被限定在一个区间内</td></tr>
+            <tr><td>跨式组合（Straddle）</td><td>买入相同执行价的Call + Put</td><td>预期标的将大幅波动，但方向不确定</td><td>双向都能获利，成本是双倍权利金，需要波动幅度超过盈亏平衡点</td></tr>
+            <tr><td>宽跨式组合（Strangle）</td><td>买入不同执行价（虚值）的Call + Put</td><td>同跨式但希望降低权利金成本</td><td>比跨式组合需要更大的波动幅度才能盈利，但成本更低</td></tr>
+            <tr><td>领口策略（Collar）</td><td>持有标的 + 买入看跌期权 + 卖出看涨期权</td><td>希望低成本甚至零成本对冲下跌风险</td><td>用卖出Call的权利金抵补买入Put的成本，同时放弃了上涨空间</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--text-dim);font-size:13px;">可以前往「互动计算器」的「期权盈亏图」面板，自己搭建双腿组合，直观看到这些策略在到期日的盈亏曲线。</p>
+      </section>
+
+      <section class="block" id="b-terms">
+        <h2>十一、常用术语表</h2>
+        <div class="term-grid">
+          <div class="term"><dt>多头 / 空头</dt><dd>多头：买入合约，看好价格上涨；空头：卖出合约，看好价格下跌。</dd></div>
+          <div class="term"><dt>开仓 / 平仓</dt><dd>开仓：建立新头寸；平仓：通过反向交易了结已有头寸。</dd></div>
+          <div class="term"><dt>结算价 / 交割价</dt><dd>结算价：用于每日盯市结算的价格（通常为收盘前一段时间的加权均价）；交割价：实物交割时的最终价格。</dd></div>
+          <div class="term"><dt>基差</dt><dd>现货价格减去期货价格，反映现货与期货市场之间的价差关系。</dd></div>
+          <div class="term"><dt>升水 / 贴水</dt><dd>期货价格高于现货价格为"升水"（正向市场），低于现货价格为"贴水"（反向市场）。</dd></div>
+          <div class="term"><dt>权利金</dt><dd>期权买方支付给卖方以获得权利的费用，等于期权的市场价格。</dd></div>
+          <div class="term"><dt>内在价值 / 时间价值</dt><dd>期权价格 = 内在价值（立即行权可获得的收益）+ 时间价值（对未来波动的期望溢价）。</dd></div>
+          <div class="term"><dt>持仓量</dt><dd>市场上尚未平仓的合约总数，反映市场参与度和流动性。</dd></div>
+          <div class="term"><dt>风险度</dt><dd>持仓占用保证金 ÷ 账户权益，是期货公司监控账户风险最常用的指标，详见「风险测算」模块。</dd></div>
+          <div class="term"><dt>套期保值 / 投机 / 套利</dt><dd>套保：用期货期权对冲现货风险；投机：主动承担风险博取价差；套利：利用市场定价偏差无风险或低风险获利。</dd></div>
+        </div>
+      </section>
+
+      <section class="block" id="b-compliance">
+        <h2>十二、风险与合规要点</h2>
+        <h3>投资者适当性管理</h3>
+        <p>中国期货期权市场实行严格的投资者适当性制度：股指期权、商品期权等品种在开户前要求投资者通过相应的知识测评、具备一定的模拟交易或实盘交易经历、并满足资金门槛要求，目的是确保参与者具备与产品风险等级相匹配的认知和风险承受能力。</p>
+        <h3>常见认知误区</h3>
+        <div class="term-grid">
+          <div class="term"><dt>"高杠杆=高收益"</dt><dd>杠杆是双向的，它同等程度地放大了亏损速度，多数因杠杆爆仓的案例都源于低估了反向波动的速度和幅度。</dd></div>
+          <div class="term"><dt>"卖期权就是稳赚权利金"</dt><dd>期权卖方在大部分时间确实能稳定收取权利金，但一旦遇到标的大幅向不利方向波动（尤其裸卖期权），潜在亏损可能远超此前积累的权利金收入。</dd></div>
+          <div class="term"><dt>"保证金比例低=风险小"</dt><dd>保证金比例只决定了占用资金的多少，并不decrease标的本身的波动风险，杠杆倍数反而更高。</dd></div>
+          <div class="term"><dt>"波动率低就不会爆仓"</dt><dd>历史波动率低不代表未来波动率不会突然飙升，黑天鹅事件往往发生在市场普遍"平静"之后。</dd></div>
+        </div>
+        <div class="callout info"><strong>建议的学习顺序</strong>先用模拟盘熟悉交易规则和软件操作，再用「风险测算」模块对自己计划使用的杠杆倍数、保证金比例做压力测试，确认能承受的最大不利波动幅度后，再考虑实盘小仓位试水。</div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 市场品种 -->
+<!-- ============================================================ -->
+<section class="view" id="view-products">
+  <h1 class="page-title">市场品种</h1>
+  <p class="page-subtitle">按交易所分类的代表性期货、期权品种一览，点击切换交易所查看合约规格。</p>
+
+  <div class="exchange-tabs">
+    <button class="active" data-target="shfe">上期所 / 上期能源</button>
+    <button data-target="dce">大连商品交易所</button>
+    <button data-target="czce">郑州商品交易所</button>
+    <button data-target="cffex">中国金融期货交易所</button>
+    <button data-target="gfex">广州期货交易所</button>
+    <button data-target="stock-opt">交易所股票期权</button>
+  </div>
+
+  <div class="product-table-wrap active" id="shfe">
+    <table>
+      <thead>
+        <tr><th>代码</th><th>品种</th><th>类型</th><th>交易单位</th><th>报价单位</th><th>最小变动价位</th><th>涨跌停幅度（参考）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>cu</td><td>阴极铜</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>10 元/吨</td><td>±7%</td></tr>
+        <tr><td>al</td><td>铝</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>5 元/吨</td><td>±7%</td></tr>
+        <tr><td>zn</td><td>锌</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>5 元/吨</td><td>±7%</td></tr>
+        <tr><td>au</td><td>黄金</td><td><span class="tag">期货</span></td><td>1000 克/手</td><td>元/克</td><td>0.02 元/克</td><td>±7%</td></tr>
+        <tr><td>ag</td><td>白银</td><td><span class="tag">期货</span></td><td>15 千克/手</td><td>元/千克</td><td>1 元/千克</td><td>±7%</td></tr>
+        <tr><td>rb</td><td>螺纹钢</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>hc</td><td>热轧卷板</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>ni</td><td>镍</td><td><span class="tag">期货</span></td><td>1 吨/手</td><td>元/吨</td><td>10 元/吨</td><td>±8%~12%（分段）</td></tr>
+        <tr><td>sn</td><td>锡</td><td><span class="tag">期货</span></td><td>1 吨/手</td><td>元/吨</td><td>10 元/吨</td><td>±8%</td></tr>
+        <tr><td>fu</td><td>燃料油</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±7%</td></tr>
+        <tr><td>cu期权</td><td>铜期权</td><td><span class="tag warn">期权</span></td><td>对应1手铜期货</td><td>元/吨</td><td>1 元/吨</td><td>参考标的</td></tr>
+        <tr><td>au期权</td><td>黄金期权</td><td><span class="tag warn">期权</span></td><td>对应1手黄金期货</td><td>元/克</td><td>0.01 元/克</td><td>参考标的</td></tr>
+        <tr><td>sc</td><td>原油（上期能源）</td><td><span class="tag">期货</span></td><td>1000 桶/手</td><td>元/桶</td><td>0.1 元/桶</td><td>±5%~6%</td></tr>
+        <tr><td>nr</td><td>20号胶（上期能源）</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>5 元/吨</td><td>±6%</td></tr>
+        <tr><td>lu</td><td>低硫燃料油（上期能源）</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="product-table-wrap" id="dce">
+    <table>
+      <thead>
+        <tr><th>代码</th><th>品种</th><th>类型</th><th>交易单位</th><th>报价单位</th><th>最小变动价位</th><th>涨跌停幅度（参考）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>m</td><td>豆粕</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±5%</td></tr>
+        <tr><td>y</td><td>豆油</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>2 元/吨</td><td>±5%</td></tr>
+        <tr><td>a</td><td>黄大豆1号</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±5%</td></tr>
+        <tr><td>p</td><td>棕榈油</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>2 元/吨</td><td>±5%</td></tr>
+        <tr><td>c</td><td>玉米</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±4%</td></tr>
+        <tr><td>cs</td><td>玉米淀粉</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±4%</td></tr>
+        <tr><td>i</td><td>铁矿石</td><td><span class="tag">期货</span></td><td>100 吨/手</td><td>元/吨</td><td>0.5 元/吨</td><td>±7%</td></tr>
+        <tr><td>j</td><td>焦炭</td><td><span class="tag">期货</span></td><td>100 吨/手</td><td>元/吨</td><td>0.5 元/吨</td><td>±6%</td></tr>
+        <tr><td>jm</td><td>焦煤</td><td><span class="tag">期货</span></td><td>60 吨/手</td><td>元/吨</td><td>0.5 元/吨</td><td>±6%</td></tr>
+        <tr><td>l</td><td>聚乙烯（LLDPE）</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±5%</td></tr>
+        <tr><td>pp</td><td>聚丙烯</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±5%</td></tr>
+        <tr><td>v</td><td>聚氯乙烯（PVC）</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±5%</td></tr>
+        <tr><td>eg</td><td>乙二醇</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>jd</td><td>鸡蛋</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/500千克</td><td>1 元/500千克</td><td>±5%</td></tr>
+        <tr><td>m期权</td><td>豆粕期权</td><td><span class="tag warn">期权</span></td><td>对应1手豆粕期货</td><td>元/吨</td><td>0.5 元/吨</td><td>参考标的</td></tr>
+        <tr><td>c期权</td><td>玉米期权</td><td><span class="tag warn">期权</span></td><td>对应1手玉米期货</td><td>元/吨</td><td>0.5 元/吨</td><td>参考标的</td></tr>
+        <tr><td>i期权</td><td>铁矿石期权</td><td><span class="tag warn">期权</span></td><td>对应1手铁矿石期货</td><td>元/吨</td><td>0.5 元/吨</td><td>参考标的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="product-table-wrap" id="czce">
+    <table>
+      <thead>
+        <tr><th>代码</th><th>品种</th><th>类型</th><th>交易单位</th><th>报价单位</th><th>最小变动价位</th><th>涨跌停幅度（参考）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SR</td><td>白糖</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±5%</td></tr>
+        <tr><td>CF</td><td>棉花</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>5 元/吨</td><td>±5%</td></tr>
+        <tr><td>TA</td><td>PTA</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>2 元/吨</td><td>±6%</td></tr>
+        <tr><td>MA</td><td>甲醇</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>FG</td><td>玻璃</td><td><span class="tag">期货</span></td><td>20 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>SA</td><td>纯碱</td><td><span class="tag">期货</span></td><td>20 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>OI</td><td>菜籽油</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>RM</td><td>菜籽粕</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>UR</td><td>尿素</td><td><span class="tag">期货</span></td><td>20 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±5%</td></tr>
+        <tr><td>AP</td><td>苹果</td><td><span class="tag">期货</span></td><td>10 吨/手</td><td>元/吨</td><td>1 元/吨</td><td>±6%</td></tr>
+        <tr><td>PK</td><td>花生</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>2 元/吨</td><td>±5%</td></tr>
+        <tr><td>SR期权</td><td>白糖期权</td><td><span class="tag warn">期权</span></td><td>对应1手白糖期货</td><td>元/吨</td><td>0.5 元/吨</td><td>参考标的</td></tr>
+        <tr><td>CF期权</td><td>棉花期权</td><td><span class="tag warn">期权</span></td><td>对应1手棉花期货</td><td>元/吨</td><td>1 元/吨</td><td>参考标的</td></tr>
+        <tr><td>MA期权</td><td>甲醇期权</td><td><span class="tag warn">期权</span></td><td>对应1手甲醇期货</td><td>元/吨</td><td>1 元/吨</td><td>参考标的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="product-table-wrap" id="cffex">
+    <table>
+      <thead>
+        <tr><th>代码</th><th>品种</th><th>类型</th><th>合约乘数 / 交易单位</th><th>报价单位</th><th>最小变动价位</th><th>涨跌停幅度（参考）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IF</td><td>沪深300股指期货</td><td><span class="tag">期货</span></td><td>每点 300 元</td><td>指数点</td><td>0.2 点</td><td>±10%</td></tr>
+        <tr><td>IH</td><td>上证50股指期货</td><td><span class="tag">期货</span></td><td>每点 300 元</td><td>指数点</td><td>0.2 点</td><td>±10%</td></tr>
+        <tr><td>IC</td><td>中证500股指期货</td><td><span class="tag">期货</span></td><td>每点 200 元</td><td>指数点</td><td>0.2 点</td><td>±10%</td></tr>
+        <tr><td>IM</td><td>中证1000股指期货</td><td><span class="tag">期货</span></td><td>每点 200 元</td><td>指数点</td><td>0.2 点</td><td>±10%</td></tr>
+        <tr><td>TS</td><td>2年期国债期货</td><td><span class="tag">期货</span></td><td>面值 200 万元</td><td>元</td><td>0.002 元</td><td>±0.5%</td></tr>
+        <tr><td>TF</td><td>5年期国债期货</td><td><span class="tag">期货</span></td><td>面值 100 万元</td><td>元</td><td>0.005 元</td><td>±1.2%</td></tr>
+        <tr><td>T</td><td>10年期国债期货</td><td><span class="tag">期货</span></td><td>面值 100 万元</td><td>元</td><td>0.005 元</td><td>±2%</td></tr>
+        <tr><td>IO</td><td>沪深300股指期权</td><td><span class="tag warn">期权</span></td><td>每点 100 元</td><td>指数点</td><td>0.2 点</td><td>参考标的</td></tr>
+        <tr><td>MO</td><td>中证1000股指期权</td><td><span class="tag warn">期权</span></td><td>每点 100 元</td><td>指数点</td><td>0.2 点</td><td>参考标的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="product-table-wrap" id="gfex">
+    <table>
+      <thead>
+        <tr><th>代码</th><th>品种</th><th>类型</th><th>交易单位</th><th>报价单位</th><th>最小变动价位</th><th>涨跌停幅度（参考）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>si</td><td>工业硅</td><td><span class="tag">期货</span></td><td>5 吨/手</td><td>元/吨</td><td>5 元/吨</td><td>±7%</td></tr>
+        <tr><td>lc</td><td>碳酸锂</td><td><span class="tag">期货</span></td><td>1 吨/手</td><td>元/吨</td><td>50 元/吨</td><td>±8%</td></tr>
+        <tr><td>ps</td><td>多晶硅</td><td><span class="tag">期货</span></td><td>3 吨/手</td><td>元/吨</td><td>5 元/吨</td><td>±8%</td></tr>
+        <tr><td>si期权</td><td>工业硅期权</td><td><span class="tag warn">期权</span></td><td>对应1手工业硅期货</td><td>元/吨</td><td>1 元/吨</td><td>参考标的</td></tr>
+        <tr><td>lc期权</td><td>碳酸锂期权</td><td><span class="tag warn">期权</span></td><td>对应1手碳酸锂期货</td><td>元/吨</td><td>5 元/吨</td><td>参考标的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="product-table-wrap" id="stock-opt">
+    <table>
+      <thead>
+        <tr><th>代码 / 简称</th><th>品种</th><th>交易场所</th><th>合约单位</th><th>最小变动价位</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>510050</td><td>上证50ETF期权</td><td>上海证券交易所</td><td>10000 份/张</td><td>分段制</td><td>国内首个场内期权品种，2015年上市</td></tr>
+        <tr><td>510300 / 159919</td><td>沪深300ETF期权</td><td>上交所 / 深交所</td><td>10000 份/张</td><td>分段制</td><td>跟踪沪深300指数</td></tr>
+        <tr><td>159915</td><td>创业板ETF期权</td><td>深圳证券交易所</td><td>10000 份/张</td><td>分段制</td><td>跟踪创业板指数</td></tr>
+        <tr><td>科创50ETF期权</td><td>科创50ETF期权</td><td>上海证券交易所</td><td>10000 份/张</td><td>分段制</td><td>跟踪科创50指数</td></tr>
+        <tr><td>个股期权</td><td>部分大盘蓝筹个股期权</td><td>上交所 / 深交所</td><td>合约规定（通常对应500股或更多）</td><td>分段制</td><td>试点品种逐步扩容</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--text-dim);font-size:13px;margin-top:14px;">
+      与中金所的股指期权（场内衍生品交易所品种）不同，证券交易所 ETF / 个股期权以股票或 ETF 为标的，结算方式、行权方式（美式/欧式）、保证金计算公式也有差异，学习时注意区分。
+    </p>
+  </div>
+
+  <div class="disclaimer">
+    以上品种信息（交易单位、最小变动价位、涨跌停幅度等）仅供学习参考，会随交易所规则调整而变化，具体请以上海期货交易所、大连商品交易所、郑州商品交易所、广州期货交易所、中国金融期货交易所、上期能源、上海证券交易所、深圳证券交易所最新发布的合约文本为准。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 互动计算器 -->
+<!-- ============================================================ -->
+<section class="view" id="view-calculators">
+  <h1 class="page-title">互动计算器</h1>
+  <p class="page-subtitle">调整左侧参数，右侧结果与图形实时更新，帮助你建立对定价模型与风险的直观理解。</p>
+
+  <div class="calc-tabs">
+    <button class="active" data-panel="opt-pricing">期权定价（Black-Scholes）</button>
+    <button data-panel="fut-pricing">期货定价（持有成本模型）</button>
+    <button data-panel="margin-sim">保证金 / 盈亏模拟器</button>
+    <button data-panel="payoff">期权盈亏图</button>
+  </div>
+
+  <div class="calc-panel active" id="opt-pricing">
+    <div class="calc-layout">
+      <div class="card">
+        <div class="radio-group">
+          <label><input type="radio" name="opt-type" value="call" checked /> 看涨 Call</label>
+          <label><input type="radio" name="opt-type" value="put" /> 看跌 Put</label>
+        </div>
+        <div class="form-row">
+          <label>标的价格 S <span class="val" id="opt-S-val">100</span></label>
+          <input type="range" id="opt-S" min="10" max="300" step="0.5" value="100" />
+        </div>
+        <div class="form-row">
+          <label>执行价 K <span class="val" id="opt-K-val">100</span></label>
+          <input type="range" id="opt-K" min="10" max="300" step="0.5" value="100" />
+        </div>
+        <div class="form-row">
+          <label>到期时间（天） <span class="val" id="opt-T-val">30</span></label>
+          <input type="range" id="opt-T" min="1" max="365" step="1" value="30" />
+        </div>
+        <div class="form-row">
+          <label>年化波动率 σ（%） <span class="val" id="opt-sigma-val">25</span></label>
+          <input type="range" id="opt-sigma" min="1" max="120" step="0.5" value="25" />
+        </div>
+        <div class="form-row">
+          <label>无风险利率 r（%） <span class="val" id="opt-r-val">2.5</span></label>
+          <input type="range" id="opt-r" min="0" max="10" step="0.1" value="2.5" />
+        </div>
+      </div>
+
+      <div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">理论权利金</div><div class="value big" id="res-price">--</div></div>
+          <div class="result-box"><div class="label">内在价值</div><div class="value" id="res-intrinsic">--</div></div>
+          <div class="result-box"><div class="label">时间价值</div><div class="value" id="res-timevalue">--</div></div>
+        </div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">Delta</div><div class="value" id="res-delta">--</div></div>
+          <div class="result-box"><div class="label">Gamma</div><div class="value" id="res-gamma">--</div></div>
+          <div class="result-box"><div class="label">Vega（每1%波动率）</div><div class="value" id="res-vega">--</div></div>
+          <div class="result-box"><div class="label">Theta（每日）</div><div class="value" id="res-theta">--</div></div>
+          <div class="result-box"><div class="label">Rho（每1%利率）</div><div class="value" id="res-rho">--</div></div>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">权利金随标的价格变化</h4>
+          <canvas id="opt-chart" width="640" height="280"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-panel" id="fut-pricing">
+    <div class="calc-layout">
+      <div class="card">
+        <div class="form-row">
+          <label>现货价格 S <span class="val" id="fut-S-val">3500</span></label>
+          <input type="range" id="fut-S" min="100" max="10000" step="10" value="3500" />
+        </div>
+        <div class="form-row">
+          <label>无风险利率 r（%/年） <span class="val" id="fut-r-val">2.5</span></label>
+          <input type="range" id="fut-r" min="0" max="10" step="0.1" value="2.5" />
+        </div>
+        <div class="form-row">
+          <label>年化仓储/资金成本 c（%） <span class="val" id="fut-c-val">3</span></label>
+          <input type="range" id="fut-c" min="0" max="20" step="0.1" value="3" />
+        </div>
+        <div class="form-row">
+          <label>年化便利收益 y（%） <span class="val" id="fut-y-val">1</span></label>
+          <input type="range" id="fut-y" min="0" max="20" step="0.1" value="1" />
+        </div>
+        <div class="form-row">
+          <label>距到期时间（天） <span class="val" id="fut-T-val">90</span></label>
+          <input type="range" id="fut-T" min="1" max="365" step="1" value="90" />
+        </div>
+      </div>
+      <div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">理论期货价格 F</div><div class="value big" id="fut-price">--</div></div>
+          <div class="result-box"><div class="label">基差（现货-期货）</div><div class="value" id="fut-basis">--</div></div>
+          <div class="result-box"><div class="label">市场状态</div><div class="value" id="fut-state" style="font-size:16px;">--</div></div>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">公式说明</h4>
+          <p style="color:var(--text-dim);font-size:14px;">
+            持有成本模型：<code>F = S × e^((r + c − y) × T)</code><br/>
+            其中 r 为无风险利率，c 为仓储/资金占用成本，y 为便利收益，T 为以年计的到期时间。<br/>
+            当 F &gt; S 时市场为<strong>正向市场（升水）</strong>，远期对持有现货有溢价；当 F &lt; S 时为<strong>反向市场（贴水）</strong>，常见于便利收益较高或现货紧张的品种。
+          </p>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h4 style="margin-top:0;">理论期货价格随到期时间变化</h4>
+          <canvas id="fut-chart" width="640" height="260"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-panel" id="margin-sim">
+    <div class="calc-layout">
+      <div class="card">
+        <div class="radio-group">
+          <label><input type="radio" name="margin-dir" value="long" checked /> 做多（买入）</label>
+          <label><input type="radio" name="margin-dir" value="short" /> 做空（卖出）</label>
+        </div>
+        <div class="form-row">
+          <label>合约乘数（每点/每单位价值，元） <span class="val" id="margin-mult-val">10</span></label>
+          <input type="range" id="margin-mult" min="1" max="300" step="1" value="10" />
+        </div>
+        <div class="form-row">
+          <label>手数 <span class="val" id="margin-lots-val">1</span></label>
+          <input type="range" id="margin-lots" min="1" max="50" step="1" value="1" />
+        </div>
+        <div class="form-row">
+          <label>开仓价 <span class="val" id="margin-open-val">3500</span></label>
+          <input type="range" id="margin-open" min="100" max="10000" step="10" value="3500" />
+        </div>
+        <div class="form-row">
+          <label>当前 / 平仓价 <span class="val" id="margin-now-val">3550</span></label>
+          <input type="range" id="margin-now" min="100" max="10000" step="10" value="3550" />
+        </div>
+        <div class="form-row">
+          <label>保证金比例（%） <span class="val" id="margin-ratio-val">10</span></label>
+          <input type="range" id="margin-ratio" min="1" max="50" step="0.5" value="10" />
+        </div>
+      </div>
+      <div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">合约价值</div><div class="value" id="margin-notional">--</div></div>
+          <div class="result-box"><div class="label">占用保证金</div><div class="value" id="margin-used">--</div></div>
+          <div class="result-box"><div class="label">浮动盈亏</div><div class="value big" id="margin-pnl">--</div></div>
+        </div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">盈亏 / 保证金占比</div><div class="value" id="margin-pnl-ratio">--</div></div>
+          <div class="result-box"><div class="label">杠杆倍数</div><div class="value" id="margin-leverage">--</div></div>
+          <div class="result-box"><div class="label">强平预警</div><div class="value" id="margin-warning" style="font-size:15px;">--</div></div>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">直观理解</h4>
+          <p style="color:var(--text-dim);font-size:14px;" id="margin-explain">调整左侧参数查看说明。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-panel" id="payoff">
+    <div class="calc-layout">
+      <div class="card">
+        <h4 style="margin-top:0;">第一腿</h4>
+        <div class="radio-group">
+          <label><input type="radio" name="leg1-side" value="buy" checked /> 买入</label>
+          <label><input type="radio" name="leg1-side" value="sell" /> 卖出</label>
+        </div>
+        <div class="radio-group">
+          <label><input type="radio" name="leg1-type" value="call" checked /> Call</label>
+          <label><input type="radio" name="leg1-type" value="put" /> Put</label>
+        </div>
+        <div class="form-row">
+          <label>执行价 <span class="val" id="leg1-K-val">100</span></label>
+          <input type="range" id="leg1-K" min="10" max="300" step="1" value="100" />
+        </div>
+        <div class="form-row">
+          <label>权利金 <span class="val" id="leg1-premium-val">5</span></label>
+          <input type="range" id="leg1-premium" min="0" max="50" step="0.5" value="5" />
+        </div>
+        <div class="form-row">
+          <label>数量（手） <span class="val" id="leg1-qty-val">1</span></label>
+          <input type="range" id="leg1-qty" min="1" max="20" step="1" value="1" />
+        </div>
+
+        <hr style="border-color:var(--border);margin:18px 0;" />
+        <div class="form-row" style="margin-bottom:6px;">
+          <label><input type="checkbox" id="leg2-enable" /> 启用第二腿（组合策略）</label>
+        </div>
+        <div id="leg2-fields" style="opacity:0.4;">
+          <div class="radio-group">
+            <label><input type="radio" name="leg2-side" value="buy" checked /> 买入</label>
+            <label><input type="radio" name="leg2-side" value="sell" /> 卖出</label>
+          </div>
+          <div class="radio-group">
+            <label><input type="radio" name="leg2-type" value="call" /> Call</label>
+            <label><input type="radio" name="leg2-type" value="put" checked /> Put</label>
+          </div>
+          <div class="form-row">
+            <label>执行价 <span class="val" id="leg2-K-val">95</span></label>
+            <input type="range" id="leg2-K" min="10" max="300" step="1" value="95" />
+          </div>
+          <div class="form-row">
+            <label>权利金 <span class="val" id="leg2-premium-val">4</span></label>
+            <input type="range" id="leg2-premium" min="0" max="50" step="0.5" value="4" />
+          </div>
+          <div class="form-row">
+            <label>数量（手） <span class="val" id="leg2-qty-val">1</span></label>
+            <input type="range" id="leg2-qty" min="1" max="20" step="1" value="1" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">最大盈利</div><div class="value" id="payoff-maxprofit">--</div></div>
+          <div class="result-box"><div class="label">最大亏损</div><div class="value" id="payoff-maxloss">--</div></div>
+          <div class="result-box"><div class="label">盈亏平衡点</div><div class="value" id="payoff-breakeven" style="font-size:15px;">--</div></div>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">到期日盈亏曲线</h4>
+          <canvas id="payoff-chart" width="640" height="320"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    以上计算器基于 Black-Scholes 模型与持有成本模型等理论公式，仅用于教学演示，不代表实际市场报价，也不构成投资建议。真实市场价格受流动性、波动率曲面、交易成本等多重因素影响，可能与理论值存在偏差。
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 风险测算 -->
+<!-- ============================================================ -->
+<section class="view" id="view-risk">
+  <h1 class="page-title">风险测算</h1>
+  <p class="page-subtitle">用真实的保证金机制模拟账户风险，理解风险度、预警价、强平价、穿仓价是如何算出来的。</p>
+
+  <div class="risk-tabs">
+    <button class="active" data-panel="risk-futures">期货持仓风险测算</button>
+    <button data-panel="risk-option-seller">期权义务仓（卖方）风险测算</button>
+  </div>
+
+  <!-- 期货风险 -->
+  <div class="risk-panel active" id="risk-futures">
+    <div class="calc-layout">
+      <div class="card">
+        <div class="radio-group">
+          <label><input type="radio" name="rf-dir" value="long" checked /> 做多</label>
+          <label><input type="radio" name="rf-dir" value="short" /> 做空</label>
+        </div>
+        <div class="form-row">
+          <label>账户初始权益（元） <span class="val" id="rf-equity-val">100000</span></label>
+          <input type="range" id="rf-equity" min="10000" max="2000000" step="5000" value="100000" />
+        </div>
+        <div class="form-row">
+          <label>合约乘数（元/点） <span class="val" id="rf-mult-val">10</span></label>
+          <input type="range" id="rf-mult" min="1" max="300" step="1" value="10" />
+        </div>
+        <div class="form-row">
+          <label>手数 <span class="val" id="rf-lots-val">5</span></label>
+          <input type="range" id="rf-lots" min="1" max="100" step="1" value="5" />
+        </div>
+        <div class="form-row">
+          <label>开仓价 <span class="val" id="rf-open-val">3500</span></label>
+          <input type="range" id="rf-open" min="100" max="10000" step="10" value="3500" />
+        </div>
+        <div class="form-row">
+          <label>交易保证金比例（%） <span class="val" id="rf-ratio-val">10</span></label>
+          <input type="range" id="rf-ratio" min="1" max="50" step="0.5" value="10" />
+        </div>
+        <div class="form-row">
+          <label>预警风险度阈值（%） <span class="val" id="rf-warn-val">80</span></label>
+          <input type="range" id="rf-warn" min="50" max="100" step="1" value="80" />
+        </div>
+        <div class="form-row">
+          <label>强平风险度阈值（%） <span class="val" id="rf-liq-val">100</span></label>
+          <input type="range" id="rf-liq" min="60" max="150" step="1" value="100" />
+        </div>
+      </div>
+
+      <div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">合约价值</div><div class="value" id="rf-notional">--</div></div>
+          <div class="result-box"><div class="label">占用保证金</div><div class="value" id="rf-margin">--</div></div>
+          <div class="result-box"><div class="label">杠杆倍数</div><div class="value" id="rf-leverage">--</div></div>
+        </div>
+        <div class="card" style="margin-bottom:18px;">
+          <h4 style="margin-top:0;">当前风险度</h4>
+          <div class="risk-meter"><div class="risk-meter-fill" id="rf-meter-fill"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-dim);">
+            <span>0%</span><span id="rf-current-risk" style="font-weight:700;color:var(--text);">--</span><span>150%+</span>
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">预警价格</div><div class="value" id="rf-warn-price">--</div></div>
+          <div class="result-box"><div class="label">强平价格</div><div class="value" id="rf-liq-price">--</div></div>
+          <div class="result-box"><div class="label">穿仓价格（权益归零）</div><div class="value" id="rf-wipeout-price">--</div></div>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">情景压力测试（标的价格冲击）</h4>
+          <table class="scenario-table">
+            <thead><tr><th>价格变动</th><th>标的价格</th><th>浮动盈亏</th><th>账户权益</th><th>风险度</th><th>状态</th></tr></thead>
+            <tbody id="rf-scenario-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 期权义务仓风险 -->
+  <div class="risk-panel" id="risk-option-seller">
+    <div class="card callout info" style="margin-bottom:20px;">
+      <strong>义务仓保证金简化公式</strong>
+      参考国内交易所通用思路：<code>义务仓保证金 = [权利金 + Max(标的价格 × 基础比例 − 虚值额, 标的价格 × 最低比例)] × 合约乘数</code>。
+      虚值额：认购期权 = Max(执行价 − 标的价, 0)；认沽期权 = Max(标的价 − 执行价, 0)。实际交易所公式更复杂，此处用于教学演示其变化趋势。
+    </div>
+    <div class="calc-layout">
+      <div class="card">
+        <div class="radio-group">
+          <label><input type="radio" name="ro-type" value="call" checked /> 卖出看涨（Call）</label>
+          <label><input type="radio" name="ro-type" value="put" /> 卖出看跌（Put）</label>
+        </div>
+        <div class="form-row">
+          <label>账户初始权益（元） <span class="val" id="ro-equity-val">100000</span></label>
+          <input type="range" id="ro-equity" min="10000" max="2000000" step="5000" value="100000" />
+        </div>
+        <div class="form-row">
+          <label>标的价格 <span class="val" id="ro-S-val">3500</span></label>
+          <input type="range" id="ro-S" min="100" max="10000" step="10" value="3500" />
+        </div>
+        <div class="form-row">
+          <label>执行价 <span class="val" id="ro-K-val">3550</span></label>
+          <input type="range" id="ro-K" min="100" max="10000" step="10" value="3550" />
+        </div>
+        <div class="form-row">
+          <label>权利金（元/单位） <span class="val" id="ro-premium-val">80</span></label>
+          <input type="range" id="ro-premium" min="1" max="1000" step="1" value="80" />
+        </div>
+        <div class="form-row">
+          <label>合约乘数 <span class="val" id="ro-mult-val">10</span></label>
+          <input type="range" id="ro-mult" min="1" max="300" step="1" value="10" />
+        </div>
+        <div class="form-row">
+          <label>手数 <span class="val" id="ro-lots-val">5</span></label>
+          <input type="range" id="ro-lots" min="1" max="100" step="1" value="5" />
+        </div>
+        <div class="form-row">
+          <label>基础保证金比例（%） <span class="val" id="ro-base-ratio-val">12</span></label>
+          <input type="range" id="ro-base-ratio" min="5" max="30" step="0.5" value="12" />
+        </div>
+        <div class="form-row">
+          <label>最低保证金比例（%） <span class="val" id="ro-min-ratio-val">7</span></label>
+          <input type="range" id="ro-min-ratio" min="2" max="20" step="0.5" value="7" />
+        </div>
+      </div>
+
+      <div>
+        <div class="result-grid">
+          <div class="result-box"><div class="label">单手义务仓保证金</div><div class="value" id="ro-margin-per">--</div></div>
+          <div class="result-box"><div class="label">总占用保证金</div><div class="value" id="ro-margin-total">--</div></div>
+          <div class="result-box"><div class="label">已收权利金总额</div><div class="value" id="ro-premium-total">--</div></div>
+        </div>
+        <div class="card" style="margin-bottom:18px;">
+          <h4 style="margin-top:0;">当前风险度</h4>
+          <div class="risk-meter"><div class="risk-meter-fill" id="ro-meter-fill"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-dim);">
+            <span>0%</span><span id="ro-current-risk" style="font-weight:700;color:var(--text);">--</span><span>150%+</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="margin-top:0;">情景压力测试（标的价格冲击，到期日简化估算）</h4>
+          <p style="color:var(--text-dim);font-size:13px;">假设临近到期、时间价值已大部分衰减，以到期日内在价值近似估算卖方亏损，用于直观感受裸卖期权在标的大幅波动方向不利时的风险。</p>
+          <table class="scenario-table">
+            <thead><tr><th>价格变动</th><th>标的价格</th><th>义务仓亏损</th><th>账户权益</th><th>风险度</th><th>状态</th></tr></thead>
+            <tbody id="ro-scenario-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    本模块的保证金公式、预警/强平阈值均为教学简化版本，不等于任何期货公司或交易所的真实风控参数。实际交易中，保证金比例、追保规则、强平规则由各期货公司及交易所规定，且可能随市场波动随时调整，请务必以您开户的期货公司及交易所最新规则为准，并合理控制杠杆与仓位。
+  </div>
+</section>
+
+</main>
+
+<footer>期货期权学习站 · 仅供学习交流使用</footer>
+
+<script src="js/main.js"></script>
+<script src="js/products.js"></script>
+<script src="js/calculators.js"></script>
+<script src="js/risk.js"></script>
+</body>
+</html>
